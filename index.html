@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Evaluaciones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .profile-card, .nav-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .profile-card:hover, .nav-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .initials-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            color: white;
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <!-- Vista Principal de Navegación -->
+        <div id="main-view">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2 text-center">Comparativo de Evaluaciones</h1>
+            <p class="text-gray-500 mb-12 text-center">Selecciona una evaluación para ver los resultados.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Tarjeta de Navegación 1 -->
+                <div id="nav-contabilidad" class="nav-card bg-white rounded-xl border border-gray-200 p-8 text-center cursor-pointer flex flex-col items-center justify-center h-64">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500 mb-4"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><line x1="10" y1="9" x2="8" y2="9"></line></svg>
+                    <h2 class="text-2xl font-bold text-gray-800">Evaluación contabilidad / impuestos</h2>
+                </div>
+                <!-- Tarjeta de Navegación 2 -->
+                <div id="nav-senior" class="nav-card bg-white rounded-xl border border-gray-200 p-8 text-center cursor-pointer flex flex-col items-center justify-center h-64">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-teal-500 mb-4"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    <h2 class="text-2xl font-bold text-gray-800">Evaluación Conta Senior</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vista Detallada: Contabilidad / Impuestos -->
+        <div id="contabilidad-impuestos-view" class="hidden">
+            <button id="back-to-main-1" class="mb-6 bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300">← Volver</button>
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Evaluación contabilidad / impuestos</h1>
+            
+            <!-- Perfil Estratégico y de Alto Desempeño -->
+            <h3 class="text-xl font-semibold text-gray-700 mt-10 mb-4 border-b pb-2 text-green-600">Perfil Estratégico y de Alto Desempeño</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <a href="https://drive.google.com/file/d/1St0dkDGgM-8PAapJKOD73L5HTyRKfmYb/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-green-500">EI</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Eira Ibañez</h3><p class="text-2xl font-bold text-gray-800 my-2">93/100</p><div class="flex items-center text-sm text-green-600"><span class="status-dot bg-green-400"></span>Perfil Estratégico y de Alto Desempeño</div></div></a>
+                <a href="https://drive.google.com/file/d/12D9PN8PWmwNkeOmY_ktQsXgkomcBMR3M/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-orange-500">DD</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Daniela De Mata</h3><p class="text-2xl font-bold text-gray-800 my-2">93/100</p><div class="flex items-center text-sm text-green-600"><span class="status-dot bg-green-400"></span>Perfil Estratégico y de Alto Desempeño</div></div></a>
+                <a href="https://drive.google.com/file/d/1bteeKJ6yz6L1LD-EY4S3JKiQG1KIJfI-/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-teal-500">IA</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Iris Arévalo</h3><p class="text-2xl font-bold text-gray-800 my-2">92/100</p><div class="flex items-center text-sm text-green-600"><span class="status-dot bg-green-400"></span>Perfil Estratégico y de Alto Desempeño</div></div></a>
+                <a href="https://drive.google.com/file/d/1_72AxLpqNT1o-2q8qFF4wC9-_CGU0IqT/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-pink-500">MV</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Michell Valdez</h3><p class="text-2xl font-bold text-gray-800 my-2">91/100</p><div class="flex items-center text-sm text-green-600"><span class="status-dot bg-green-400"></span>Perfil Estratégico y de Alto Desempeño</div></div></a>
+                <a href="https://drive.google.com/file/d/1u1NYCZsoijt9PfXyKL7OFYthfSc7OEUZ/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-cyan-500">MG</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Mayeli García</h3><p class="text-2xl font-bold text-gray-800 my-2">91/100</p><div class="flex items-center text-sm text-green-600"><span class="status-dot bg-green-400"></span>Perfil Estratégico y de Alto Desempeño</div></div></a>
+                <a href="https://drive.google.com/file/d/1KkbZ9aWqcgB_PCa1KG3MoFdinRzcJ7zE/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-lime-500">DS</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Diego Sánchez</h3><p class="text-2xl font-bold text-gray-800 my-2">91/100</p><div class="flex items-center text-sm text-green-600"><span class="status-dot bg-green-400"></span>Perfil Estratégico y de Alto Desempeño</div></div></a>
+                <a href="https://drive.google.com/file/d/1oChJLqZ2BeUHvPT9pYCJgCLNpoNBHRG1/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-indigo-500">VR</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Viridiana Roque</h3><p class="text-2xl font-bold text-gray-800 my-2">86/100</p><div class="flex items-center text-sm text-green-600"><span class="status-dot bg-green-400"></span>Perfil Estratégico y de Alto Desempeño</div></div></a>
+            </div>
+
+            <!-- Perfil Funcional con Potencial de Desarrollo -->
+            <h3 class="text-xl font-semibold text-gray-700 mt-10 mb-4 border-b pb-2 text-yellow-600">Perfil Funcional con Potencial de Desarrollo</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <a href="https://drive.google.com/file/d/1OUrQbOiAfxu8DAU5qsQSa9oX9X8xlCTI/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-blue-500">JO</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Julio Osnaya</h3><p class="text-2xl font-bold text-gray-800 my-2">76/100</p><div class="flex items-center text-sm text-yellow-600"><span class="status-dot bg-yellow-400"></span>Perfil Funcional con Potencial de Desarrollo</div></div></a>
+                <a href="https://drive.google.com/file/d/1uq13brg_nOa3GnmNnHHI1O4U0t8YRkXk/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-rose-500">ES</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Elisa Sánchez</h3><p class="text-2xl font-bold text-gray-800 my-2">76/100</p><div class="flex items-center text-sm text-yellow-600"><span class="status-dot bg-yellow-400"></span>Perfil Funcional con Potencial de Desarrollo</div></div></a>
+                <a href="https://drive.google.com/file/d/1N7FJxR6MFeTpR5MR_B7nJbXXXELVR1PQ/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-purple-500">LF</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Laura Flores</h3><p class="text-2xl font-bold text-gray-800 my-2">73/100</p><div class="flex items-center text-sm text-yellow-600"><span class="status-dot bg-yellow-400"></span>Perfil Funcional con Potencial de Desarrollo</div></div></a>
+                <a href="https://drive.google.com/file/d/1Bqva9JAE7NR4n68SXrCknywWM53r2WY6/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-amber-500">VO</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Virgina Ortiz</h3><p class="text-2xl font-bold text-gray-800 my-2">61/100</p><div class="flex items-center text-sm text-yellow-600"><span class="status-dot bg-yellow-400"></span>Perfil Funcional con Potencial de Desarrollo</div></div></a>
+            </div>
+            
+            <!-- Perfil con Brechas Críticas -->
+            <h3 class="text-xl font-semibold text-gray-700 mt-10 mb-4 border-b pb-2 text-red-600">Perfil con Brechas Críticas</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <a href="https://drive.google.com/file/d/1DvdjPwcH1xDrgp6fJWhZsVoYsihbXevW/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-slate-500">JA</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Juan Alvarez</h3><p class="text-2xl font-bold text-gray-800 my-2">56/100</p><div class="flex items-center text-sm text-red-600"><span class="status-dot bg-red-400"></span>Perfil con Brechas Críticas</div></div></a>
+                <a href="https://drive.google.com/file/d/1XbTIMxu-IJ1GyTPbmfLIXZd2t-YDP_nR/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-red-500">MG</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Mariana García</h3><p class="text-2xl font-bold text-gray-800 my-2">54/100</p><div class="flex items-center text-sm text-red-600"><span class="status-dot bg-red-400"></span>Perfil con Brechas Críticas</div></div></a>
+            </div>
+        </div>
+
+        <!-- Vista Detallada: Conta Senior -->
+        <div id="conta-senior-view" class="hidden">
+            <button id="back-to-main-2" class="mb-6 bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300">← Volver</button>
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">EVALUACIÓN CONTA SENIOR</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-8">
+                <a href="https://drive.google.com/file/d/14JCQDqwAlWTJ_jzYedi9INFUcJhns5eg/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-blue-500">JO</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Julio Osnaya</h3><p class="text-2xl font-bold text-gray-800 my-2">76/100</p><div class="flex items-center text-sm text-yellow-600"><span class="status-dot bg-yellow-400"></span>Perfil Funcional con Potencial de Desarrollo</div></div></a>
+                <a href="https://drive.google.com/file/d/1v36FdNcFzViOItY1fXrptFAVpb3cJTlf/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-green-500">EI</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Eira Ibañez</h3><p class="text-2xl font-bold text-gray-800 my-2">71/100</p><div class="flex items-center text-sm text-yellow-600"><span class="status-dot bg-yellow-400"></span>Perfil Funcional con Potencial de Desarrollo</div></div></a>
+                <a href="https://drive.google.com/file/d/1q6R4S5CYkG_h_umrHrbjiaHVzWrjXxn1/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-pink-500">MV</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Michell Valdez</h3><p class="text-2xl font-bold text-gray-800 my-2">71/100</p><div class="flex items-center text-sm text-yellow-600"><span class="status-dot bg-yellow-400"></span>Perfil Funcional con Potencial de Desarrollo</div></div></a>
+                <a href="https://drive.google.com/file/d/1AwfYmlQEowqHxDajb9yxcGyNbNRhG7vW/view?usp=drive_link" target="_blank"><div class="profile-card bg-white rounded-xl border border-gray-200 p-6 text-center flex flex-col items-center cursor-pointer"><div class="initials-circle bg-fuchsia-500">SM</div><h3 class="text-lg font-semibold text-gray-900 mt-4">Sandra Martinez</h3><p class="text-2xl font-bold text-gray-800 my-2">69/100</p><div class="flex items-center text-sm text-yellow-600"><span class="status-dot bg-yellow-400"></span>Perfil Funcional con Potencial de Desarrollo</div></div></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elementos de las vistas
+        const mainView = document.getElementById('main-view');
+        const contabilidadView = document.getElementById('contabilidad-impuestos-view');
+        const seniorView = document.getElementById('conta-senior-view');
+
+        // Botones de navegación
+        const navContabilidad = document.getElementById('nav-contabilidad');
+        const navSenior = document.getElementById('nav-senior');
+        
+        // Botones para volver
+        const backBtn1 = document.getElementById('back-to-main-1');
+        const backBtn2 = document.getElementById('back-to-main-2');
+
+        // Función para mostrar una vista y ocultar las otras
+        function showView(viewToShow) {
+            mainView.classList.add('hidden');
+            contabilidadView.classList.add('hidden');
+            seniorView.classList.add('hidden');
+            viewToShow.classList.remove('hidden');
+        }
+
+        // Event Listeners para la navegación principal
+        navContabilidad.addEventListener('click', () => showView(contabilidadView));
+        navSenior.addEventListener('click', () => showView(seniorView));
+
+        // Event Listeners para los botones de volver
+        backBtn1.addEventListener('click', () => showView(mainView));
+        backBtn2.addEventListener('click', () => showView(mainView));
+    </script>
+</body>
+</html>
